@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Editorial — Journal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f2eb;
+  --text: #24231f;
+  --muted: #88847c;
+  --accent: #a34d35;
+  --line: #d9d4c9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 35px;
+}
+
+/* Header */
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding: 75px 0 55px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -4px;
+  max-width: 950px;
+  margin: 25px auto;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 450px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+/* Feature */
+.feature {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 55px;
+  padding: 30px 0 75px;
+  align-items: center;
+}
+
+.feature-image {
+  height: 480px;
+  overflow: hidden;
+}
+
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.75);
+}
+
+.feature-content {
+  padding: 20px 0;
+}
+
+.feature-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.feature-content p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.read-more {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 6px;
+}
+
+/* Articles */
+.section-heading {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 400;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding-bottom: 90px;
+}
+
+.article img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  filter: saturate(.7);
+}
+
+.article .category {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 20px 0 10px;
+}
+
+.article h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.article p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .nav {
+    height: 70px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    padding: 60px 0 35px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .feature-image {
+    height: 330px;
+  }
+
+  .articles {
+    grid-template-columns: 1fr;
+  }
+
+  .article img {
+    height: 280px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">The Editorial.</div>
+
+    <nav class="nav-links">
+      <a href="#">Journal</a>
+      <a href="#">Culture</a>
+      <a href="#">Design</a>
+      <a href="#">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">Independent Journal · Est. 2026</span>
+
+    <h1>Stories worth<br>slowing down for.</h1>
+
+    <p>
+      A thoughtful collection of ideas, culture,
+      design and perspectives on the world around us.
+    </p>
+  </section>
+
+  <section class="feature">
+
+    <div class="feature-image">
+      <img
+        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
+        alt="Minimal editorial interior"
+      >
+    </div>
+
+    <div class="feature-content">
+      <span class="eyebrow">Editor's Pick — 01</span>
+
+      <h2>The quiet beauty of living with less.</h2>
+
+      <p>
+        In a world that constantly asks for more,
+        perhaps the most radical thing we can do
+        is learn to appreciate what we already have.
+        An exploration of simplicity, intention and
+        the art of meaningful living.
+      </p>
+
+      <a href="#" class="read-more">Read the story →</a>
+    </div>
+
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>Latest Stories</h2>
+      <span class="eyebrow">Vol. 01 / 2026</span>
+    </div>
+
+    <div class="articles">
+
+      <article class="article">
+        <img
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800"
+          alt="Creative workspace"
+        >
+        <div class="category">Design & Spaces</div>
+        <h3>Finding inspiration in everyday spaces.</h3>
+        <p>
+          How thoughtful environments shape the
+          way we think, create and experience life.
+        </p>
+      </article>
+
+      <article class="article">
+        <img
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"
+          alt="Mountain landscape"
+        >
+        <div class="category">Perspective</div>
+        <h3>The art of getting lost in the world.</h3>
+        <p>
+          Sometimes the best discoveries happen
+          when we stop following a plan.
+        </p>
+      </article>
+
+      <article class="article">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800"
+          alt="Minimal fashion"
+        >
+        <div class="category">Culture & Style</div>
+        <h3>Timeless style in a changing world.</h3>
+        <p>
+          Exploring the pieces, ideas and details
+          that remain relevant beyond trends.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="logo">The Editorial.</div>
+    <p>© 2026 The Editorial. All rights reserved.</p>
+    <p>Independent thoughts. Timeless stories.</p>
+  </div>
+</footer>
+
+</body>
+</html>
